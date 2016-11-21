@@ -11,7 +11,7 @@ This wiki is intended to be useful to both non-technical and technical users. Th
 An [FAQ](https://github.com/slco-2016/clientcomm-faq) is also under construction in this same organization repository. It is linked to from within the application and should be a resource for non-technical users of the application as well.
 
 # Install
-Instructions for deploying ClientComm.
+Instructions for deploying ClientComm. Process should be pretty straightforward - the complexity is in making sure the other service integrations are up to speed. `npm install` and `bower install` will install all necessary libraries.
 
 ## Set up assistance [![Join the chat at https://gitter.im/slco-2016/clientcomm](https://badges.gitter.im/slco-2016/clientcomm.svg)](https://gitter.im/slco-2016/clientcomm?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 Need assistance setting up this tool? Questions about the application structure? Send Kuan an [email](http://kuanbutts.com/contact/), or join the [conversation on Gitter](https://gitter.im/slco-2016/clientcomm).
@@ -94,3 +94,5 @@ if (TESTENV && TESTENV == 'true') {
 
 module.exports = baseProductionReadyCredentials;
 ```
+
+These attributes are modified with your own account for each of these related services (see Integrated Services section on the right menu) and what they do.
