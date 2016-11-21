@@ -94,36 +94,3 @@ if (TESTENV && TESTENV == 'true') {
 
 module.exports = baseProductionReadyCredentials;
 ```
-
-## Services that ClientComm employs
-Listed below is each external service that ClientComm uses and a brief overview of how it is incorporated in the application.
-
-### Gmail
-Gmail is used for sending out reminders. We should move this over to the Mailgun service we also use but, presently, we use Node's `nodemailer` to facilitate integration with a Gmail account. In the case of ClientComm implementations from Code for America currently, the account being used is `clientcomm@codeforamerica.org`. In order to enable `nodemailer` to use the account, we set the email address to allow for lower security per [these instructions](https://support.google.com/accounts/answer/6010255?hl=en). The access parameters are set in that `credentials.js` file, under em (for email).
-
-### Twilio
-This is how we send and receive text messages, facilitate voice calls, and route inbound calls to storage in S3 (AWS). Twilio related items are listed in the `exampleCredentials.js` file under the `Twilio-related` comment. Under the test environment modifications in that file, the `twilioNum` and `testRecipientNumber` numbers are hard coded. You will need to modify these to ones of your own setting as well to make sure that your tests run correctly and don't send to a random number. On Twilio's side, you will need to make sure that you route numbers to the correct endpoints. Our `ngrokServer.js` (to be described in further detail later) currently only updates the attributes for Mailgun (because of the trickiness of doing it manually) while we rely on the developer to manually update the Twilio endpoints when running tests or deploying, etc. [Here's](https://support.twilio.com/hc/en-us/articles/223132327-How-do-I-assign-my-Twilio-number-to-my-Voice-application-) a place to get started learning about how to hook up your Twilio number to an application.
-
-### Mailgun
-Mailgun allows us to enable users to send and receive emails with their clients. The `credentials.js` file Mailgun settings are set under the `mailgun` key (just the `apiKey`). You can view the [emails controller](https://github.com/slco-2016/clientcomm/blob/master/app/controllers/emails.js) to see how Mailgun send information into ClientComm. Emails are automatically created for users and their structure can be seen in the [Users model](https://github.com/slco-2016/clientcomm/blob/master/app/models/users.js) under the method `findByClientCommEmail`. The Mailgun email address is established by combining the users email account with their host, concatenated by a period. For example, if Jane Doe had email `jdoe@example.org`, then her ClientComm email would be `jdoe.example@clientcomm.org`. `clientcomm.org` is being used for the production ClientComm application currently. This part would change depending on your Mailgun configuration.
-
-### Crisp
-[Crisp](https://crisp.im/en/) is a service very similar to Intercom. The reason we opted for Crisp is because it has a free tier. Whenever possible, we have tried to use free tools to show "how much" can be created from just free and available services online. Crisp is rendered only if the user is logged in, in which case `SESSION_USER` contains unique information about the user that is used to track communications with that individual.
-
-```
-// RENDER Crisp.im IF USER LOGGED IN
-if (SESSION_USER) {
-  CRISP_WEBSITE_ID = "54a27220-22bc-4baa-9756-ce636cd6f3de";
-  (function() {
-    d = document;
-    s = d.createElement("script");
-    s.src="https://client.crisp.im/l.js";
-    s.async=1;
-    d.getElementsByTagName("head")[0].appendChild(s);
-  })();
-}
-```
-
-![Crisp chat box](https://raw.githubusercontent.com/slco-2016/wiki-images/master/images/crisp-chat.png)
-Above: Crisp chat box when fully opened. Looks very similar to Intercom. The free tier has been sufficient for handling the amount of inbound volume we have experienced with Salt Lake (about 40 average users per day create ~1-2 messages inbound on average per day). 
-
