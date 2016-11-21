@@ -95,8 +95,11 @@ if (TESTENV && TESTENV == 'true') {
 module.exports = baseProductionReadyCredentials;
 ```
 
+## Services that ClientComm employs
+Listed below is each external service that ClientComm uses and a brief overview of how it is incorporated in the application.
+
 ### Gmail
 Gmail is used for sending out reminders. We should move this over to the Mailgun service we also use but, presently, we use Node's `nodemailer` to facilitate integration with a Gmail account. In the case of ClientComm implementations from Code for America currently, the account being used is `clientcomm@codeforamerica.org`. In order to enable `nodemailer` to use the account, we set the email address to allow for lower security per [these instructions](https://support.google.com/accounts/answer/6010255?hl=en). The access parameters are set in that credentials.js file, under em (for email).
 
-## Services that ClientComm employs
-Listed below is each external service that ClientComm uses and a brief overview of how it is incorporated in the application.
+### Twilio
+This is how we send and receive text messages, facilitate voice calls, and route inbound calls to storage in S3 (AWS). Twilio related items are listed in the `exampleCredentials.js` file under the `Twilio-related` comment. Under the test environment modifications in that file, the `twilioNum` and `testRecipientNumber` numbers are hard coded. You will need to modify these to ones of your own setting as well to make sure that your tests run correctly and don't send to a random number. On Twilio's side, you will need to make sure that you route numbers to the correct endpoints. Our `ngrokServer.js` (to be described in further detail later) currently only updates the attributes for Mailgun (because of the trickiness of doing it manually) while we rely on the developer to manually update the Twilio endpoints when running tests or deploying, etc. [Here's](https://support.twilio.com/hc/en-us/articles/223132327-How-do-I-assign-my-Twilio-number-to-my-Voice-application-) a place to get started learning about how to hook up your Twilio number to an application.
