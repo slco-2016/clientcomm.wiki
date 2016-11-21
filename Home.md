@@ -95,4 +95,8 @@ if (TESTENV && TESTENV == 'true') {
 module.exports = baseProductionReadyCredentials;
 ```
 
-Thre 
+### Gmail
+Gmail is used for sending out reminders. We should move this over to the Mailgun service we also use but, presently, we use Node's `nodemailer` to facilitate integration with a Gmail account. In the case of ClientComm implementations from Code for America currently, the account being used is `clientcomm@codeforamerica.org`. In order to enable `nodemailer` to use the account, we set the email address to allow for lower security per [these instructions](https://support.google.com/accounts/answer/6010255?hl=en). The access parameters are set in that credentials.js file, under em (for email).
+
+## Services that ClientComm employs
+Listed below is each external service that ClientComm uses and a brief overview of how it is incorporated in the application.
