@@ -34,3 +34,6 @@ if (SESSION_USER) {
 ![Crisp chat box](https://raw.githubusercontent.com/slco-2016/wiki-images/master/images/crisp-chat.png)
 Above: Crisp chat box when fully opened. Looks very similar to Intercom. The free tier has been sufficient for handling the amount of inbound volume we have experienced with Salt Lake (about 40 average users per day create ~1-2 messages inbound on average per day). 
 
+
+### New Relic
+[New Relic](https://newrelic.com/) is a terrific monitoring tool. With about 2 lines of code it'll monitor your front and back end and give you insightful analyses about what database queries and page loads take the longest, are the least performant. Terrific stuff, I highly recommend it. We use the free tier at the moment, and the account parameters are set in the `credentials.js` file in root.
