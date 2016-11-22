@@ -34,3 +34,19 @@ Table name is `client_closeout_surveys`. This table arguably could be removed fr
 * `helpfulness_of_cc`: Survey result, string status text
 * `most_often_discussed`: Survey result, string input
 * `created`: Date time of when row was created/inserted
+
+## Clients
+Clients are those who are in communication with the primary users of the application (case managers). 
+
+* `clid`: Unique id, derived from "client" and "id"
+* `cm`: User (case manager) who is responsible for client; hold over from previous naming convention
+* `first`: Client's first name
+* `middle`: Client's middle name
+* `last`: Client's last name
+* `dob`: Date of birth (date time, though it should really just be date)
+* `otn`: Offender tracking number, this is Salt Lake County Fellowship specific and should be generalized to be 1 of 2 available identifying IDs that can be added to the client
+* `so`: Sherriff's number, this is Salt Lake County Fellowship specific and should be generalized to be 1 of 2 available identifying IDs that can be added to the client
+* `active`: Boolean indicating whether the client is currently on an active account
+* `updated`: Date time for when client last had either communication inbound or when that client was updated in terms of attribute edits
+* `created`: Date time
+* `color_tag`: If `null` the color is automatically rendered as gray, otherwise it is a foreign key linking to the color tag table that is available to case managers as a grouping mechanism
