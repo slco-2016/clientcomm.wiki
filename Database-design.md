@@ -27,7 +27,7 @@ In the future, we also need to add support to point directly to a message in sit
 Table name is `client_closeout_surveys`. This table arguably could be removed from the application. When a user (a case manager, typically) closes out a client or transfers them, they are prompted to perform a short survey. This survey helps us understand ClientComm's impact and feeds into useful metrics for the administrator, such as the gauge that lists what percent of the clients that were closed out were closed out successfully (as self reported by the case managers). 
 
 * `survey_id`: Unique id
-* `client`: Foreign key pointing to a client account from the `clients` table
+* `client`: Foreign key (Fkey) pointing to a client account from the `clients` table
 * `closeout_status`: Survey result, string status text
 * `most_common_method`: Survey result, string status text
 * `likelihood_success_without_cc`: Survey result, ordinal (1-5)
@@ -50,3 +50,25 @@ Clients are those who are in communication with the primary users of the applica
 * `updated`: Date time for when client last had either communication inbound or when that client was updated in terms of attribute edits
 * `created`: Date time
 * `color_tag`: If `null` the color is automatically rendered as gray, otherwise it is a foreign key linking to the color tag table that is available to case managers as a grouping mechanism
+
+## Users table
+This is the primary users table and is named `cms`. This is a name that needs an update as it refers to case managers (hence, the "c" and "m"). "Users" would be a better name. Either way, the users table is also the table associated with user accounts and the table that clients point to, to determine where they "belong" in terms of what department, organization, etc. Transferring a user from one person or department to another consists of changing the user id that it is pointing it to, to one that is associated with a different account and department, etc.
+
+* `cmid`: User (case manager) id
+* `org`: Fkey pointing to a an organization table row
+* `first`: First name
+* `middle`: Middle name
+* `last`: Last name
+* `email`: Email address
+* `pass`: Password
+* `position`: Text entry that user can modify themselves to describe their role in the organization
+* `admin`: Boolean that defaults to `false`, deprecated (was used to determine if account was administrative or not, may be used in the future for accounts that have more database administrative duties)
+* `active`: Boolean that defaults to `true`, states whether account is active or not, if account not active, then the case manager can't log in to it
+* `superuser`: Boolean that defaults to `false`, deprecated (but may be utilized later)
+* `updated`: Date time
+* `created`: Date time
+* `class`: String value that needs to be one of these options: owner, supervisor, support, primary. Owners run the organization and can see and have administrative rights over all departments. Supervisors have the same authority but can only see their own department. Support staff can facilitate account management across all departments in an organization. Primary users are standard users using ClientComm to communicate with their caseload.
+* `department`: Fkey pointing to the department that owns the user
+* `is_away`: Boolean that defaults to `false`, but when true will trigger automatic response to messages when contact is made to that case manager (user)
+* `away_message`: The message that is sent to a client when they reach out to a user that their `is_away` attribute is set to `true`
+* `email_alert_frequency`: An integer value that sets how often (in hours) that a user wants to receive updates on whether they have a message or not from at least one of their clients
