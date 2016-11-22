@@ -9,7 +9,6 @@ After the `middleware.js` functions have all been run, then all the Controllers 
 At the end of the file is a catch all (shown below).
 
 ```
-// Redundant catch all
 app.get('/*', (req, res) => {
   res.notFound();
 });
