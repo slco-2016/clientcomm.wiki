@@ -72,3 +72,9 @@ This is the primary users table and is named `cms`. This is a name that needs an
 * `is_away`: Boolean that defaults to `false`, but when true will trigger automatic response to messages when contact is made to that case manager (user)
 * `away_message`: The message that is sent to a client when they reach out to a user that their `is_away` attribute is set to `true`
 * `email_alert_frequency`: An integer value that sets how often (in hours) that a user wants to receive updates on whether they have a message or not from at least one of their clients
+
+## Color tags table
+Color tags are created by a user to help them organize their clients. When they are viewing their clients, they can add a client to a certain color tag that they have created, thereby color coding the client. Users can create as many color tags as they would like and are free to select the color as they see fit.
+
+![Color creator](https://github.com/slco-2016/wiki-images/blob/master/images/color-tag-create.png?raw=true)
+Above: Image shows what the interface looks like when creating a new message.
