@@ -97,7 +97,7 @@ module.exports = baseProductionReadyCredentials;
 
 These attributes are modified with your own account for each of these related services (see Integrated Services section on the right menu) and what they do.
 
-##### Migrations
+## Migrations
 To run migrations, you can run the following script to run to latest migration.
 ```javascript
 var config = require('../knexfile');
