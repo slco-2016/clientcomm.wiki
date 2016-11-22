@@ -74,7 +74,54 @@ This is the primary users table and is named `cms`. This is a name that needs an
 * `email_alert_frequency`: An integer value that sets how often (in hours) that a user wants to receive updates on whether they have a message or not from at least one of their clients
 
 ## Color tags table
-Color tags are created by a user to help them organize their clients. When they are viewing their clients, they can add a client to a certain color tag that they have created, thereby color coding the client. Users can create as many color tags as they would like and are free to select the color as they see fit.
+Color tags (table name `color_tags`) are created by a user to help them organize their clients. When they are viewing their clients, they can add a client to a certain color tag that they have created, thereby color coding the client. Users can create as many color tags as they would like and are free to select the color as they see fit.
 
 ![Color creator](https://github.com/slco-2016/wiki-images/blob/master/images/color-tag-create.png?raw=true)
 Above: Image shows what the interface looks like when creating a new message.
+
+## Communication connections
+This table (name `commconns`) connections unique communication methods with clients. That is when a new communication method is created for a client, 2 things are created. First, a communication (`comms` table) had a row added with the `value` of that communication (e.g. a phone number if it is a cell or landline). Then, a `commconn` row is created that points to both that client and that `comms` table row that has the phone number. If another client also has that number added to their profile, then a new `commconns` row is created where the `comms` table row it points to is the same as the one that was created for the first client.
+
+## Communications
+This table (name `comms`) has unique communication values only. No two phone numbers, for example, are the same here. This table is not linked with clients and instead relies on the `commconns` table to link a unique communication method with a client.
+
+## Conversations
+
+## C-Tracks Integration
+This table should likely be removed from a more generalized release. The intent of this table is to perform data analysis from data pulled from C-Tracks (the Salt Lake County case management system) with ClientComm data. A similar table should be created for each city or county that ClientComm is deployed in to allow for cross analysis against the main system. That said, perhaps these should be built on a case-by-case basis and not integrated into the system.
+
+## Department Supervisors
+
+## Departments
+
+## Emails
+
+## Group Members
+
+## Groups
+
+## IBM Sentiment Analysis
+
+## Messages
+
+## Notifications
+
+## Organization Owners
+
+## Organizations
+
+## Outbound voice messages
+
+## Phone numbers
+
+## Password Resets
+
+## Recordings
+
+## Tag Relations
+
+## Tags
+
+## Template Use
+
+## Templates
