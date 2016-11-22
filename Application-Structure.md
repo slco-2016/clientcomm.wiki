@@ -4,4 +4,15 @@ The application backend exists within the `app/` directory in root. Within `app/
 ## Main `app.js` file
 If you look in the `app/app.js` file you will see that secrets, dependencies, and then configuration variables are first set. After that, there is a section where each request in run through a bunch of middleware functions. These all exist within the `middleware.js` file in the `app/` directory. These are tools that are used for nearly every request as well as setting local variables for the request (for example, who is the user and client that have information being retrieved about them).
 
-After the `middleware.js` functions have all been run, then all the Controllers are set. 
+After the `middleware.js` functions have all been run, then all the Controllers are set. Each of these Controllers handles a different aspect of the application, from, say, Notifications to Templates. This is followed by the url endpoints and for each, a method from the relevant Controller is passed as the callback function.
+
+At the end of the file is a catch all (shown below).
+
+```
+// Redundant catch all
+app.get('/*', (req, res) => {
+  res.notFound();
+});
+```
+
+This is followed by a number of scheduled operations. This section needs to be moved to standalone functions that are called by a Cron job, really. But, for the time being `setInterval`s are being used for 3 functions. The first sends out email notifications to users if they have any unread messages at the end of the day and have elected to receive an update at that time. The second checks and sends any messages that were scheduled to be sent in the future. This is run every 15 minutes. The final `setInterval` runs `Messages.findNotClearedMessages()` to find whether or not there are messages that have not been cleared. If they have not, it asks Twilio again for the status of the message via `smsStatusCheck.checkMsgAgainstTwilio(message)`. If that message has not successfully sent after 5 minutes, then an alert will go to the case manager in the form of an email that the message may not have been sent successfully.
