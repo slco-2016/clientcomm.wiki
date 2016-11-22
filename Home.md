@@ -97,14 +97,6 @@ module.exports = baseProductionReadyCredentials;
 
 These attributes are modified with your own account for each of these related services (see Integrated Services section on the right menu) and what they do.
 
-## Migrations
-To run migrations, you can run the following script to run to latest migration.
-```javascript
-var config = require('../knexfile');
-var knex = require("knex")(config[env]);
-knex.migrate.latest([config]); 
-```
-
 ## Style guide goals
 There's no order in the current build(s) and everything is a mess. Naturally, we need to fix this as soon as possible. Goal for version 4.0.0 will be the following:
 - Camel case throughout (caveat: database will use underscores)
