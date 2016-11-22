@@ -1,0 +1,2 @@
+# Testing introduction
+The purpose of this section will be to describe how to set up and run the testing environment. In addition, there will be documentation about untested aspects of the application that are areas for immediate investment in the future.
