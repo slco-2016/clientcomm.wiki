@@ -145,6 +145,15 @@ Table name is `departments`.
 * `created`: Date time value.
 
 ## Emails
+Table is named `emails`. The table is a support table for messages that helps when viewing all messages that are associated with a conversation (or all conversation messages in a stream with a client and a user). Emails table is pointed to by a messages table row (many message table rows may point to the same email). Emails table rows are pointed to by the `attachments` table.
+
+* `id`: Unique row id.
+* `raw`: A JSON object that is the content of the post request from Mailgun to ClientComm's webhook.
+* `cleanBody`: Just the message string portion of the email text.
+* `from`: What email (in string form) this message is from.
+* `to`: Another JSON object, this time as a list of email address that are who this message was sent to (each list object contains two keys, `address` and `name`).
+* `created`: Date time value.
+* `messageId`: For reference from Mailgun.
 
 ## Group Members
 
