@@ -79,8 +79,21 @@ Color tags (table name `color_tags`) are created by a user to help them organize
 ![Color creator](https://github.com/slco-2016/wiki-images/blob/master/images/color-tag-create.png?raw=true)
 Above: Image shows what the interface looks like when creating a new message.
 
+* `color_tag_id`: Unique row id.
+* `name`: Text name for the color tag. Viewable by the user/creator of the tag.
+* `color`: A string that provides an `rgb` value which is inserted in the `CSS` to change the color of (and, thus, tag) the client.
+* `created_by`: Who created the tag. This user is the one who can edit the tag and how tags are selected and attributed to clients.
+* `active`: Boolean value. Inactive color tags are not removed but are no longer visible to the user. We keep them to track use of colors and tags.
+* `created`: Date time value.
+
 ## Communication connections
 This table (name `commconns`) connections unique communication methods with clients. That is when a new communication method is created for a client, 2 things are created. First, a communication (`comms` table) had a row added with the `value` of that communication (e.g. a phone number if it is a cell or landline). Then, a `commconn` row is created that points to both that client and that `comms` table row that has the phone number. If another client also has that number added to their profile, then a new `commconns` row is created where the `comms` table row it points to is the same as the one that was created for the first client.
+
+* `commconnid`: Unique row id.
+* `client`: Foreign key that points to the users table (which is currently named `cms` for case managers).
+* `comm`: Foreign key that points to the `comm` table. This links the table row to a specific communication device.
+* `retired`: Date time value. If the value is `null`, then the `commconn` is still in use. We ignore `retired` values when showing current communication options for a given client.
+* `created`: Date time value.
 
 ## Communications
 This table (name `comms`) has unique communication values only. No two phone numbers, for example, are the same here. This table is not linked with clients and instead relies on the `commconns` table to link a unique communication method with a client.
