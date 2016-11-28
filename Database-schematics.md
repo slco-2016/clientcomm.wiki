@@ -120,6 +120,12 @@ This table should likely be removed from a more generalized release. The intent 
 ## Department Supervisors
 Table is named `department_supervisors`. The purpose of this table is to keep track who is set up as a supervisor in charge of a department. Each department needs at least one supervisor.
 
+* `supervisor_id`: Unique id for each row, incrementing.
+* `department`: Foreign key points to the `departments` table.
+* `supervisor`: Foreign key pointing to who that user is that is the supervisor of the department.
+* `active`: Boolean value. We don't delete users that are turned off or removed from being supervisor just for record keeping purposes.
+* `created`: Date time value.
+
 ## Departments
 
 ## Emails
