@@ -98,6 +98,13 @@ This table (name `commconns`) connections unique communication methods with clie
 ## Communications
 This table (name `comms`) has unique communication values only. No two phone numbers, for example, are the same here. This table is not linked with clients and instead relies on the `commconns` table to link a unique communication method with a client.
 
+* `commid`: Unique id for row in table.
+* `type`: String value that is from a set of options (categories). Options are `cell`, `landline`, `email`.
+* `value`: String value that has either the phone number of the email address for that communication.
+* `description`: A name for the device (it will default to the name of the first `commconn` that is created for a `comm`).
+* `updated`: Date time value.
+* `created`: Date time value.
+
 ## Conversations
 Table is named `convos`. Table links messages to clients and case managers. Conversations are between two foreign keys: a case manager (user) and a client. Transfer series of text messages from one case manager to another by simply repointing the value in the user/case manager column.
 
@@ -127,6 +134,15 @@ Table is named `department_supervisors`. The purpose of this table is to keep tr
 * `created`: Date time value.
 
 ## Departments
+Table name is `departments`.
+
+* `department_id`: Department id is a unique row id.
+* `organization`: Foreign key pointing to an organization table.
+* `name`: String value for the name of a department. This is editable by the owner(s) of the organization.
+* `phone_number`: This is a foreign key pointing to the phone numbers table which associated a phone number with a certain department. A phone number can be associated with more than one department in an organization.
+* `created_by`: Foreign key pointing to who created the row.
+* `active`: Boolean that indicates whether a department is currently active. All users within a department must be moved to another department before it can be closed.
+* `created`: Date time value.
 
 ## Emails
 
