@@ -156,12 +156,52 @@ Table is named `emails`. The table is a support table for messages that helps wh
 * `messageId`: For reference from Mailgun.
 
 ## Group Members
+Table is names `group_members`. This table acts a link, managing who (clients) is in a given group. Clients can be in many groups at the same time.
+
+* `group_member_id`: Primary key.
+* `group`: Foreign key that points to a row in the `groups` table. 
+* `client`: Foreign key that points to a row in the `clients` table.
+* `active`: Boolean value indicating if this is a current situation. If a client is removed from a group, the row is changed from `active` being `true` to being `false`. 
+* `created`: Date time value.
+
 
 ## Groups
+Table name is `groups`. This table keeps track of what groups have been created by users (case managers). Clients are attached to a group with the `group_members` table (see above table description).
+
+* `group_id`: Unique id.
+* `name`: String value, created by the user who makes the new group.
+* `user`: Foreign key pointing to who created the group (a user, case manager). Whoever created a group is the only one that can edit that group as well. Groups are only visible to the user that created them.
+* `active`: Boolean indicating whether a group is in use or has been discarded.
+* `created`: Date time value.
+* `last_used`: Date time value.
 
 ## IBM Sentiment Analysis
+Table is named `ibm_sentiment_analysis`. Table keeps track of IBM values that are required. 
+
+* `ibm_sentiment_analysis_id`: Unique id.
+* `sentiment`: Text string. Three options are provided and recorded as a result of IBM's API: "negative," "positive," and "neutral." 
+* `ibm_request_sid`: A unique id that links the analysis to IBM's response (which was bundled into the Twilio post to ClientComm).
+* `tw_sid`: The Twilio id that was provided identifying, uniquely, the message that was send to ClientComm via their post request/webhook.
+
+## Knex migrations
+Two tables will be created by Knex - `knex_migrations` and `knex_migrations_lock`. These two tables will manage the migrations that are held in the `migrations/` folder in the root of ClientComm's repository. This information is automatically created and managed by the Knex library. If you want to learn more about the table schema and about the library more broadly, visit its [main site](knexjs.org).
 
 ## Messages
+Table name is `msgs`. This table handles all messages received from or sent to a client. Messages link to conversations, as well as the `emails` table (which then holds more information about emails and attachments).
+
+* `msgid`: Unique id.
+* `convo`: Foreign key that points to a row in the `convos` table (conversations).
+* `comm`: Foreign key that points to a communication in `comms` table. When retrieving information about the communication a message used, the `comms` table row must first be retrieved and then the relevant communication connection for that client from the `commconns` table.
+* `content`: This is the message body and contains text if the message was a phone call (if it was successfully transcribed) or if it was sent via Twilio's SMS.
+* `inbound`: A boolean value that indicates whether the message was sent by or from a client.
+* `read`: A boolean value that indicates whether or not the message has been read yet.
+* `tw_sid`: An id that is used by Twilio to reference that message in perpetuity.
+* `tw_status`: A string value that indicates the last known/received status of the message being sent or received through Twilio.
+* `created`: Date time value.
+* `status_cleared`: Boolean that defaults to `false`. When `false`, a scheduled job will check the messages Twilio id and make sure that the message was either successfully or unsuccessfully completed. It will continue to check until the message is more than 5 minutes old, at which point it will mark the value here as `true` and send an email warning the user who created it that something is amiss.
+* `email_id`: This will point to an email row from the `emails` table if the message is not a standard SMS but instead an email. It will be `null` otherwise.
+* `sent_to`: This value will show what number or email that the message was sent to. This can be helpful for understanding what department (by phone number associated) the message was intended for. This is default `null`.
+* `recording_id`: A foreign key that is defaulted to `null`. The key will point to the `recordings` table which includes information for sharing a link to an S3 bucket that will host the message left by the client.
 
 ## Notifications
 
