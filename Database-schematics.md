@@ -99,11 +99,26 @@ This table (name `commconns`) connections unique communication methods with clie
 This table (name `comms`) has unique communication values only. No two phone numbers, for example, are the same here. This table is not linked with clients and instead relies on the `commconns` table to link a unique communication method with a client.
 
 ## Conversations
+Table is named `convos`. Table links messages to clients and case managers. Conversations are between two foreign keys: a case manager (user) and a client. Transfer series of text messages from one case manager to another by simply repointing the value in the user/case manager column.
+
+* `convid`: Unique id for conversation table row.
+* `cm`: User that the conversation points to (this is a foreign key). The use of the letters "c" and "m" is because we had prior referred to users as case managers.
+* `client`: Foreign key for client.
+* `subject`: The name of the conversation. Oftentimes, names are created automatically, but the user often has the option to create it themselves. Subject can be visible to the client if the medium supports a subject (for example, emails do).
+* `open`: Boolean value. New messages are attached to the currently open conversation (only one conversation should be open at a time). If no conversations are open, then a new one is automatically created between that client and that user.
+* `accepted`: Boolean value. If a conversation is not accepted, the user is forced to accept or reject that conversation. No new messages are sent to that case manager's conversation if there is an identical conversation going on with another client (involving the same communication methods and client) at that time.
+* `updated`: Date time value. If a conversation is more than five days old (since last update) when a new message arrives (and the conversation is still open), then a new message is automatically created.
+* `created`; Date time value.
 
 ## C-Tracks Integration
 This table should likely be removed from a more generalized release. The intent of this table is to perform data analysis from data pulled from C-Tracks (the Salt Lake County case management system) with ClientComm data. A similar table should be created for each city or county that ClientComm is deployed in to allow for cross analysis against the main system. That said, perhaps these should be built on a case-by-case basis and not integrated into the system.
 
+* `id`: A unique identifier for this table.
+* `imported`: 
+* `oi_clid`: Foreign key that points to the `clients` table.
+
 ## Department Supervisors
+Table is named `department_supervisors`. The purpose of this table is to keep track who is set up as a supervisor in charge of a department. Each department needs at least one supervisor.
 
 ## Departments
 
