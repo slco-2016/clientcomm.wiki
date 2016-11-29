@@ -204,12 +204,52 @@ Table name is `msgs`. This table handles all messages received from or sent to a
 * `recording_id`: A foreign key that is defaulted to `null`. The key will point to the `recordings` table which includes information for sharing a link to an S3 bucket that will host the message left by the client.
 
 ## Notifications
+Table name is `notifications`. Table includes a list of all notifications that were created. When the send date is reached, this prompts the creation of and sending out of a new message on behalf of the case manager, automatically.
+
+* `notificationid`: Unique id.
+* `cm`: Points to the user (initials stand for case manager) who this message will be sent on behalf of.
+* `client`: Points to the client who will be receiving this message.
+* `comm`: Points to the communication method (device) that the message will be sent to.
+* `subject`: This string value is the subject and will only be visible to the client if they are communicating via email. Otherwise, it is just for record keeping purposes on behalf of the user (case manager).
+* `message`: This is text that contains the message body to be sent out.
+* `created`: Date time value.
+* `updated`: Date time value.
+* `send`: When in GMT the message should be sent.
+* `repeat`: Currently unused aspect of the table. The idea will be to support a message being repeated for `x` days before the final send date. Defaults to `false`. Boolean true would result in following the frequency indicated in the next column.
+* `frequency`: This is not currently used and is left `null`. The idea would be to use this column to indicate the number of times that the message would want to be repeated before the date here.
+* `sent`: Boolean indicating whether this message was successfully sent or not. If it was, then this is set to `true` (it defaults to `false`). Once it is true, we don't check it any more to see if it needs to be sent/repeated/etc.
+* `closed`: Another boolean that is default to `false`. If it is true, then we ignore it, even if it is not yet sent. This would be a case of a user cancelling an upcoming notification.
+* `repeat_terminus`: A date time value that would be used in assisting the operations of a repeat notification strategy. Default is `null`.
+* `ovm_id`: This foreign key points to the outbound voice messages table. This table holds links to voice recordings. This value would be not `null` in the case of a 
 
 ## Organization Owners
+Still debating if this table needs to exist. Table name is `organization_owners`. We currently do not use it but the idea is that it would function pretty similarly to the department supervisors table and allow there to be many owners of an organization. Currently, we just tag a client as "owner" and that class allows them to have all the perks of being an owner of the organization they are a part of. I see this table as potentially being redundant. For these same reasons, the department supervisors table might also be redundant.
 
 ## Organizations
+Table name is `orgs`. This table is intended to create and manage all the different organizations within a given instance of this application. This allows for multi-tenancy.
+
+* `orgid`: Unique id.
+* `name`: String value created by an owner for an organization being created.
+* `phone`: Value that defaults to `null`. If it is not null, it will be the value that the Twilio redirect will redirect to in situation where an error occurs and the application needs to push the client calling in out to the front desk help. The number for Salt Lake County, for example, should be their front desk number.
+* `email`: Master email (might likely be the email for the owner of the organization).
+* `expiration`: Date time value that is currently not used but would be for terms to make sure that an organization is allowed to continue to use the application over time.
+* `allotment`: Integer that could be used to cap the number of users (case managers) on a given organization's account.
+* `created`: Date time value.
+* `tz`: The time zone that the organization is based in. All messages to and from the organization, as well as all notifications time settings will be set in accordance with this time zone.
 
 ## Outbound voice messages
+Table is name `outbound_voice_messages`.
+
+* `id`: Unique id.
+* `delivery_date`: 
+* `last_delivery_attempt`: 
+* `recording_key`: 
+* `call_sid`: 
+* `RecordingSid`: 
+* `delivered`: 
+* `commid`: 
+* `updated`: Date time value.
+* `created`: Date time value.
 
 ## Phone numbers
 
