@@ -315,11 +315,12 @@ Table name is `template_use`. This table could be used to keep track of every ti
 ## Templates
 Table name is `templates`.
 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
+* `template_id`: Unique id.
+* `org`: Foreign key that points to an organization.
+* `casemanager`: Foreign key that points to a user (e.g. case manager).
+* `client`: Foreign key pointing to a client (`null` by default and not usually used).
+* `content`: The body of the template, which is what is auto-population into the message when a template is selected to be used.
+* `created`: Date time value.
+* `updated`: Date time value.
+* `active`: Boolean indicating that 
+* `title`: Text that names the template, created by the user who made the template.
