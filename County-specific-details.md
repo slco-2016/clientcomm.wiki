@@ -1,0 +1,2 @@
+# Introduction
+The first version of this tool was built in Salt Lake County, Utah. In each county there may be some unique integrations that we run. The intent will be to note these here, and to make them open in such a way that individuals deploying elsewhere can get ideas for integrations or data connections that might be useful or otherwise relevant to build in their case as well.
