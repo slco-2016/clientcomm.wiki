@@ -164,7 +164,6 @@ Table is names `group_members`. This table acts a link, managing who (clients) i
 * `active`: Boolean value indicating if this is a current situation. If a client is removed from a group, the row is changed from `active` being `true` to being `false`. 
 * `created`: Date time value.
 
-
 ## Groups
 Table name is `groups`. This table keeps track of what groups have been created by users (case managers). Clients are attached to a group with the `group_members` table (see above table description).
 
@@ -238,29 +237,66 @@ Table name is `orgs`. This table is intended to create and manage all the differ
 * `tz`: The time zone that the organization is based in. All messages to and from the organization, as well as all notifications time settings will be set in accordance with this time zone.
 
 ## Outbound voice messages
-Table is name `outbound_voice_messages`.
+Table is name `outbound_voice_messages`. This is a special table for voice message recordings that are set to be sent out. It, like emails, are then attached to messages table rows.
 
 * `id`: Unique id.
-* `delivery_date`: 
-* `last_delivery_attempt`: 
-* `recording_key`: 
-* `call_sid`: 
-* `RecordingSid`: 
-* `delivered`: 
-* `commid`: 
+* `delivery_date`: Date that the voice message is intended to be sent.
+* `last_delivery_attempt`: Date time value.
+* `recording_key`: Key for S3 bucket.
+* `call_sid`: Twilio id.
+* `RecordingSid`: Twilio id.
+* `delivered`: Boolean value.
+* `commid`: Communication method used (or planned to be used).
 * `updated`: Date time value.
 * `created`: Date time value.
 
 ## Phone numbers
+At the moment, this table is manually updated with new rows by the developer who purchases new numbers on Twilio and then adds the related information from that to the table in a new row. The table is called `phone_numbers`.
+
+* `phone_number_id`: Unique id.
+* `organization`: Foreign key, points to an organizations from the `orgs` table.
+* `created`: Date time value.
+* `value`: Integer that holds the 11 number length value of the number.
 
 ## Password Resets
+This table handles all password resets, which are instigated by a user when they can not remember or otherwise want to reset their password. The link for the ability to create a new password is sent to their email. That unique value is held for 24 hours in our database, as well. The table is called `pwresets`.
+
+* `pwresid`: Unique id.
+* `cmid`: User (case manager, as they were previously called) id. This is a foreign key that points to the `cms` table.
+* `uid`: Unique key that is matched with the one provided in the emailed link to allow a client to reset their password.
+* `email`: String value.
+* `created`: Date time value.
+* `expiration`: Date time value. Should be 24 hours after it was created.
 
 ## Recordings
+This table handles all voice recordings (voice messages) related to ClientComm that are stored in the related AWS S3 bucket(s).
+
+* `id`: Unqiue id.
+* `recording_key`: Key for the AWS S3 bucket.
+* `call_to`: The number that the voice call is going to (11 digit number).
+* `RecordingSid`: Twilio id for the recording from their post request.
+* `transcription`: Text string. Usually this only works on voice messages under 30 seconds long that are inbound. See Twilio's [documentation](https://www.twilio.com/docs/api/rest/transcription) for more details.
+* `comm_id`: Foreign key pointing to communication method used from `comms` table.
+* `updated`: Date time value, defaults to `null`.
+* `created`: Date time value.
 
 ## Tag Relations
+Table name is `tag_relations`. 
+
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
 
 ## Tags
+Table name is `tags`. 
 
 ## Template Use
+Table name is `template_use`.
 
 ## Templates
+Table name is `templates`.
