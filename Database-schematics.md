@@ -281,22 +281,45 @@ This table handles all voice recordings (voice messages) related to ClientComm t
 * `created`: Date time value.
 
 ## Tag Relations
-Table name is `tag_relations`. 
+Table name is `tag_relations`. This table has not been operationalized yet. The idea would be that a tag relation would be created linking a tag to something - be it an organization, a conversation, a template, whatever. This is why each of those primary "nouns" from the application are listed as a column option here in this table. 
 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
-* ``: 
+* `tag_relation_id`: Unique id.
+* `tag`: Foreign key to a tag.
+* `created_by`: Foreign key to a user.
+* `org`: Foreign key to an organization from `orgs` table.
+* `casemanager`: Foreign key to a user. Defaults to `null`.
+* `client`: Foreign key to a client. Defaults to `null`.
+* `convo`: Foreign key to a conversation. Defaults to `null`.
+* `commconn`: Foreign key to a communication connection. Defaults to `null`.
+* `template`: Foreign key to a template. Defaults to `null`.
+* `created`: Date time value.
 
 ## Tags
-Table name is `tags`. 
+Table name is `tags`. This is currently not being used in the app but would allow (with the other template tables) for the user to tag just about anything they wanted to.
+
+* `tag_id`: Unique id.
+* `org`: Foreign key to an organization.
+* `casemanager`: Foreign key that points to a user (who created it).
+* `tag_name`: Created by the user who makes the tag.
+* `created`: Date time value.
 
 ## Template Use
-Table name is `template_use`.
+Table name is `template_use`. This table could be used to keep track of every time a template is used and help manager track utilization of templates by the users in their organization but currently it is not in use.
+
+* `template_use_id`: Unique id.
+* `template`: Foreign key pointing to a template from the `templates` table.
+* `used_on`: Date time value.
+* `used_by`: Foreign key that points to a user (e.g. case manager).
+* `sent_to`: Foreign key pointing to the client the template was used on.
 
 ## Templates
 Table name is `templates`.
+
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
+* ``: 
