@@ -1,3 +1,5 @@
+![ClientComm splash image](https://github.com/slco-2016/wiki-images/blob/master/images/logo-splash.png?raw=true)
+
 # What is ClientComm
 ClientComm helps improve communications between case managers and clients by automating tedious communications documentation processes, including tracking multiple communications devices (including email, text, and voice).
 
