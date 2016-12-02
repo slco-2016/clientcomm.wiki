@@ -22,7 +22,10 @@ SELECT  clients.clid,
         cms.email AS cm_email 
 FROM clients
 LEFT JOIN cms ON (cms.cmid = clients.cm)
-WHERE clients.active IS true;
+WHERE clients.active IS TRUE
+AND cms.department IN (2, 3, 5, 6, 7, 9, 11);
 ```
 
 This information is then uploaded to the FTP as file `closedClients.csv` where Dave (the IS staff member) then pulls it down, runs a SQL query he has designed, and places the resulting file in both CSV (`cjs-output.csv`) and pipe-limited (`cjs-output.unl`) formats in the FTP. 
+
+Department id's `2, 3, 5, 6, 7, 9, 11` represent the following department (in same order): Probation, Pretrial, Drug Court Therapy, Drug Court Case Managers, Assessment and Pre-sentence, ISP, and Office of Support Services (OSS).
