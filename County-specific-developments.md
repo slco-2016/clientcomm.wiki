@@ -11,12 +11,12 @@ SQL query to retrieve client data shown below.
 ```
 SELECT  clients.clid, 
         clients.cm, 
-        clients.first, 
-        clients.middle, 
-        clients.last, 
-        clients.dob, 
-        clients.otn, 
-        clients.so, 
+        clients.first,
+        coalesce(clients.middle, '') AS middle,
+        clients.last,
+        clients.dob,
+        coalesce(clients.otn, '') AS otn, 
+        coalesce(clients.so, '') AS so, 
         cms.first AS cm_first, 
         cms.last AS cm_last, 
         cms.email AS cm_email 
