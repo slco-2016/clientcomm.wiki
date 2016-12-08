@@ -23,7 +23,8 @@ SELECT  clients.clid,
 FROM clients
 LEFT JOIN cms ON (cms.cmid = clients.cm)
 WHERE clients.active IS TRUE
-AND cms.department IN (2, 3, 5, 6, 7, 9, 11);
+AND cms.department IN (2, 3, 5, 6, 7, 9, 11)
+ORDER BY clients.clid;
 ```
 
 This information is then uploaded to the FTP as file `closedClients.csv` where Dave (the IS staff member) then pulls it down, runs a SQL query he has designed, and places the resulting file in both CSV (`cjs-output.csv`) and pipe-limited (`cjs-output.unl`) formats in the FTP. 
