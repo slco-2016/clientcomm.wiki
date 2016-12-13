@@ -29,3 +29,8 @@ The following details are what we used in Salt Lake County. These are not the co
 
 ## Let's Encrypt
 `clientcomm.org` is just a splash page for the application. The "real" application is running at a subdomain. For example, a specific county might run at `foo.clientcomm.org`. When you click login at `clientcomm.org` or whatever splash page you set up, it will then route you to this subdomain. You can decide all of this design yourself - it extends beyond the design of the application itself. All I'll say to this point is that you should use HTTPS and to set that up, you should use Let's Encrypt. Digital Ocean has a great blog post on how to do just that [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-14-04). I should note that the automated cert renewal that is in that post does not seem to work for me. It seems that you need to restart Nginx as sudo and the cronjob that they suggest adding does not allow for that. Perhaps this is a particular limitation with AWS - I have not looked into it further. So far, it simply requires logging in once every 3 months and running `sudo nginx reload`, which I can live with.
+
+## Installing everything
+You'll need `node` to run the application and I suggest using `nvm` which is Node Version Manager to install `node v6.5.0`. `nvm` masks some complexity about node versions and let's you just run the following commands: `nvm install 6.5.0` and then `nvm use 6.5.0` and you are good to go (the latter command is not actually required - the first should automatically set the `6.5.0` version as the default.
+
+Once you do have `node` all good to go, you can also run `node -v` in the command line to make sure that `v6.5.0` is in there.
