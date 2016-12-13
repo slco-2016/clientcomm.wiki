@@ -19,7 +19,7 @@ Instructions for deploying ClientComm. Process should be pretty straightforward 
 Need assistance setting up this tool? Questions about the application structure? Send Kuan an [email](http://kuanbutts.com/contact/), or join the [conversation on Gitter](https://gitter.im/slco-2016/clientcomm).
 
 ## Versions
-The application is designed to run on Node `v6.9.1`. It has also been tested on Node `v6.5.0` and supports Node from `v6.5.0` up. `package.json` sets base versions of all libraries we are using. For our database we are using RDS instances on AWS of `PostgreSQL 9.4.5 `. 
+The application is designed to run on Node `v6.9.1`. It has also been tested on Node `v6.5.0` and supports Node from `v6.5.0` up. `package.json` sets base versions of all libraries we are using. For our database we are using RDS instances on AWS of `PostgreSQL 9.4.5 `. Check the "Setting Everything Up" section for more details on getting the production environment (and test environment) up and running.
 
 ## Credentials
 There is a file called `exampleCredentials.js` in the root directory of the repository. Modify these attributes to create your own deployment. You can view the file [here](https://github.com/slco-2016/clientcomm/blob/master/exampleCredentials.js).
